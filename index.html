@@ -1,868 +1,954 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TildeMaster SENA — Trivia de Acentuación y Tildes</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TildeMaster SENA — Trivia de Acentuación y Tildes</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-    <!-- BARRA SUPERIOR -->
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="brand">
-                <div class="brand-logo">áéí</div>
-                <div>
-                    <div class="brand-title-row">
-                        <h1 class="brand-title">TildeMaster SENA</h1>
-                        <span class="brand-badge">Ortografía RAE</span>
-                    </div>
-                    <p class="brand-subtitle">Desafío interactivo de acentuación y tildes</p>
-                </div>
-            </div>
-
-            <div class="topbar-actions">
-                <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="btn-nav btn-sound">
-                    <span id="sound-icon">🔊</span>
-                    <span id="sound-label">Sonido ON</span>
-                </button>
-
-                <button type="button" onclick="toggleGuideModal(true)" class="btn-nav btn-guide">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                    <span>Guía Rápida</span>
-                </button>
-
-                <button id="exit-game-btn" type="button" onclick="resetToSetup()" class="btn-nav btn-exit hidden">
-                    Salir
-                </button>
-            </div>
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">áéí</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">TildeMaster SENA</h1>
+            <span class="brand-badge">Ortografía RAE</span>
+          </div>
+          <p class="brand-subtitle">Desafío interactivo de acentuación y tildes</p>
         </div>
-    </header>
+      </div>
 
-    <!-- CONTENEDOR PRINCIPAL -->
-    <main class="container">
+      <div class="topbar-actions">
+        <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="btn-nav btn-sound">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Sonido ON</span>
+        </button>
 
-        <!-- PANTALLA 1: CONFIGURACIÓN -->
-        <section id="setup-screen" class="animate-pop-in">
-            <div class="card setup-card">
-                <div class="setup-header">
-                    <span class="pill-tag">✨ Modo Individual o Multijugador (1 a 4 personas)</span>
-                    <h2 class="setup-title">Configura tu partida</h2>
-                    <p class="setup-desc">
-                        Pon a prueba tu dominio sobre sílabas tónicas, agudas, graves, esdrújulas, hiatos, diptongos y
-                        tilde diacrítica.
-                    </p>
-                </div>
+        <button type="button" onclick="toggleGuideModal(true)" class="btn-nav btn-guide">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>Guía Rápida</span>
+        </button>
 
-                <div class="form-group">
-                    <label class="form-label">1. ¿Cuántos jugadores participarán?</label>
-                    <div class="grid-4" id="player-count-selector">
-                        <button type="button" onclick="setPlayerCount(1)" data-count="1" class="count-btn">
-                            <span class="count-emoji">👤</span>
-                            <span>1 Jugador</span>
-                        </button>
-                        <button type="button" onclick="setPlayerCount(2)" data-count="2" class="count-btn">
-                            <span class="count-emoji">👥</span>
-                            <span>2 Jugadores</span>
-                        </button>
-                        <button type="button" onclick="setPlayerCount(3)" data-count="3" class="count-btn">
-                            <span class="count-emoji">👨‍👩‍👦</span>
-                            <span>3 Jugadores</span>
-                        </button>
-                        <button type="button" onclick="setPlayerCount(4)" data-count="4" class="count-btn">
-                            <span class="count-emoji">👨‍👩‍👧‍👦</span>
-                            <span>4 Jugadores</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">2. Personaliza los nombres</label>
-                    <div id="player-inputs-container" class="grid-2"></div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">3. Rondas por jugador</label>
-                    <div class="grid-3" id="rounds-selector">
-                        <button type="button" onclick="setRoundsPerPlayer(3)" data-rounds="3" class="round-btn">
-                            <div class="round-title">3 Rondas</div>
-                            <div class="round-sub">Partida Rápida</div>
-                        </button>
-                        <button type="button" onclick="setRoundsPerPlayer(5)" data-rounds="5" class="round-btn">
-                            <div class="round-title">5 Rondas</div>
-                            <div class="round-sub">Desafío Estándar</div>
-                        </button>
-                        <button type="button" onclick="setRoundsPerPlayer(7)" data-rounds="7" class="round-btn">
-                            <div class="round-title">7 Rondas</div>
-                            <div class="round-sub">Torneo Experto</div>
-                        </button>
-                    </div>
-                </div>
-
-                <button type="button" onclick="startGame()" class="btn-primary-large">
-                    <span>¡Comenzar Trivia!</span>
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- PANTALLA 2: JUEGO EN CURSO -->
-        <section id="game-screen" class="game-layout hidden">
-            <div id="scoreboard" class="scoreboard-grid"></div>
-
-            <div class="card progress-card">
-                <div class="progress-header">
-                    <div class="turn-indicator">
-                        <span id="turn-avatar" class="turn-indicator-avatar">🦊</span>
-                        <div>
-                            <span class="turn-indicator-label">Turno actual</span>
-                            <span id="turn-player-name" class="turn-indicator-name">Jugador 1</span>
-                        </div>
-                    </div>
-                    <span id="progress-text" class="progress-pill">Pregunta 1 de 10</span>
-                </div>
-                <div class="progress-track">
-                    <div id="progress-bar" class="progress-fill" style="width: 10%;"></div>
-                </div>
-            </div>
-
-            <div id="question-card" class="card question-card animate-pop-in">
-                <div class="question-meta">
-                    <span id="q-category" class="badge-category">📚 Categoría</span>
-                    <span id="q-difficulty" class="badge-difficulty badge-basic">🟢 Nivel Básico</span>
-                </div>
-
-                <h3 id="q-text" class="question-text">¿Cuál es la palabra correctamente tildada?</h3>
-
-                <div id="options-container" class="options-grid"></div>
-
-                <div id="feedback-panel" class="feedback-panel hidden">
-                    <div class="feedback-body">
-                        <div id="feedback-icon" class="feedback-icon">✅</div>
-                        <div class="feedback-content">
-                            <div class="feedback-header">
-                                <h4 id="feedback-title" class="feedback-title">¡Respuesta Correcta!</h4>
-                                <span id="feedback-points" class="feedback-points">+100 pts</span>
-                            </div>
-                            <p id="feedback-wrong-detail" class="feedback-wrong-detail hidden"></p>
-                            <div id="feedback-rule-box" class="feedback-rule-box">
-                                <span class="feedback-rule-label">📖 Regla Ortográfica (SENA / RAE):</span>
-                                <span id="feedback-rule-text"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="feedback-footer">
-                        <button id="next-turn-btn" type="button" onclick="nextTurn()" class="btn-next">
-                            <span id="next-turn-label">Siguiente Turno</span>
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PANTALLA 3: PODIO FINAL -->
-        <section id="podium-screen" class="hidden animate-pop-in">
-            <div class="card podium-card">
-                <div class="trophy-box animate-float">🏆</div>
-                <h2 class="podium-title">¡Partida Finalizada!</h2>
-                <p id="winner-subtitle" class="podium-subtitle">¡Excelente dominio de las reglas de acentuación!</p>
-
-                <div id="final-rankings" class="rankings-list"></div>
-
-                <div class="podium-actions">
-                    <button type="button" onclick="restartSamePlayers()" class="btn-rematch">
-                        🔄 Revancha (Mismos Jugadores)
-                    </button>
-                    <button type="button" onclick="resetToSetup()" class="btn-secondary">
-                        ⚙️ Cambiar Jugadores o Rondas
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- MODAL: GUÍA RÁPIDA DE ACENTUACIÓN -->
-    <div id="guide-modal" class="modal-backdrop hidden">
-        <div class="modal-box animate-pop-in">
-            <div class="modal-header">
-                <div>
-                    <h3 class="modal-title">📘 Guía Rápida de Acentuación y Tildes (SENA / RAE)</h3>
-                    <p class="modal-subtitle">Consulta las reglas clave antes o durante la partida</p>
-                </div>
-                <button type="button" onclick="toggleGuideModal(false)" class="modal-close">✕</button>
-            </div>
-
-            <div class="modal-content">
-                <div class="grid-2">
-                    <div class="guide-box guide-indigo">
-                        <h4>1. Acento vs. Tilde</h4>
-                        <p>
-                            <strong>Acento prosódico:</strong> mayor fuerza de voz en una sílaba (todas las palabras
-                            polisílabas lo tienen).<br />
-                            <strong>Tilde (acento gráfico):</strong> rayita oblicua (´) que se escribe según las reglas
-                            ortográficas.
-                        </p>
-                    </div>
-                    <div class="guide-box guide-emerald">
-                        <h4>2. Monosílabos y Mayúsculas</h4>
-                        <p>
-                            Los <strong>monosílabos</strong> nunca llevan tilde por regla general (<em>fe, pie, sol,
-                                dio, guion</em>), salvo tilde diacrítica.<br />
-                            Las <strong>mayúsculas</strong> siempre llevan tilde si les corresponde (<em>Álvaro,
-                                SÁNCHEZ</em>).
-                        </p>
-                    </div>
-                </div>
-
-                <div class="table-wrapper">
-                    <table class="guide-table">
-                        <thead>
-                            <tr>
-                                <th>Clase</th>
-                                <th>Sílaba Tónica</th>
-                                <th>¿Cuándo lleva tilde?</th>
-                                <th>Ejemplos</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Agudas</strong></td>
-                                <td>Última</td>
-                                <td>Si terminan en <strong>vocal, -n o -s</strong> (no precedida de consonante).</td>
-                                <td><em>canción, correré, compás</em> (sin tilde: <em>reloj, robots, virrey</em>)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Graves (Llanas)</strong></td>
-                                <td>Penúltima</td>
-                                <td>Si terminan en consonante <strong>distinta de -n o -s</strong> (o en grupo
-                                    consonántico como <em>-ps</em>).</td>
-                                <td><em>césped, árbol, dólar, bíceps</em> (sin tilde: <em>cabello, estepa</em>)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Esdrújulas</strong></td>
-                                <td>Antepenúltima</td>
-                                <td><strong>Siempre</strong> llevan tilde.</td>
-                                <td><em>sábado, rápido, análisis, helicóptero</em></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Sobresdrújulas</strong></td>
-                                <td>Anterior a la antepenúltima</td>
-                                <td><strong>Siempre</strong> llevan tilde.</td>
-                                <td><em>dígamelo, cómetelo, ordénaselo</em></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="grid-2">
-                    <div class="guide-box guide-amber">
-                        <h4>3. Diptongos, Triptongos e Hiatos</h4>
-                        <ul class="guide-list">
-                            <li><strong>Diptongo:</strong> vocal abierta (a, e, o) + cerrada átona (i, u), o dos
-                                cerradas distintas. Tilde en la abierta (<em>acción</em>) o en la segunda cerrada
-                                (<em>cuídate, lingüístico</em>).</li>
-                            <li><strong>Triptongo:</strong> cerrada + abierta + cerrada. Tilde en la abierta
-                                (<em>estudiáis, apacigüéis</em>).</li>
-                            <li><strong>Hiato acentual:</strong> si la vocal cerrada (i, u) es tónica junto a una
-                                abierta, <strong>siempre lleva tilde</strong> (<em>río, maúlla, geografía</em>).</li>
-                        </ul>
-                    </div>
-                    <div class="guide-box guide-violet">
-                        <h4>4. Tilde Diacrítica Clave</h4>
-                        <ul class="guide-list">
-                            <li><strong>él / tú / mí</strong> (pronombres) vs <strong>el / tu / mi</strong>
-                                (artículo/posesivos).</li>
-                            <li><strong>té</strong> (bebida) vs <strong>te</strong> (pronombre) | <strong>dé</strong>
-                                (verbo dar) vs <strong>de</strong> (preposición).</li>
-                            <li><strong>sé</strong> (saber/ser) vs <strong>se</strong> (pronombre) |
-                                <strong>más</strong> (cantidad) vs <strong>mas</strong> (pero).</li>
-                            <li><strong>sí</strong> (afirmación/pronombre) vs <strong>si</strong> (condición/nota).</li>
-                            <li><strong>aún</strong> (todavía) vs <strong>aun</strong> (incluso). <em>Solo</em> y
-                                <em>este/ese/aquel</em> ya no llevan tilde.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" onclick="toggleGuideModal(false)" class="btn-modal-ok">
-                    ¡Entendido, volver al juego!
-                </button>
-            </div>
-        </div>
+        <button id="exit-game-btn" type="button" onclick="resetToSetup()" class="btn-nav btn-exit hidden">
+          Salir
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        const QUESTION_BANK = [
-            {
-                category: 'Conceptos Fundamentales',
-                difficulty: 'Básico',
-                question: '¿Cuál es la diferencia exacta entre "acento" (prosódico) y "tilde" (acento gráfico)?',
-                options: [
-                    'Son exactamente lo mismo y todas las palabras llevan ambos.',
-                    'El acento es la mayor fuerza de voz en una sílaba; la tilde es la rayita (´) que se escribe según las reglas.',
-                    'La tilde se usa en todas las palabras polisílabas y el acento solo en los monosílabos.',
-                    'El acento solo existe en palabras agudas y la tilde solo en las esdrújulas.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: no son sinónimos. Todas las palabras polisílabas tienen acento prosódico (fuerza de voz), pero la mayoría se escriben sin tilde.',
-                    '',
-                    'Incorrecto: ocurre justo al revés; por regla general los monosílabos no llevan tilde y solo unas pocas palabras polisílabas llevan tilde.',
-                    'Incorrecto: tanto el acento prosódico como la tilde pueden aparecer en palabras agudas, graves, esdrújulas y sobresdrújulas.'
-                ],
-                ruleExplanation: 'Según la RAE y el material del SENA, el acento prosódico es el relieve o mayor fuerza de pronunciación de la sílaba tónica, mientras que la tilde es el signo gráfico (´) que representa ese acento cuando las reglas ortográficas lo exigen.'
-            },
-            {
-                category: 'Sílaba Tónica',
-                difficulty: 'Básico',
-                question: 'En la palabra "planetario" (pla-ne-ta-rio), ¿cuál es la sílaba tónica y qué clase de palabra es?',
-                options: [
-                    'Sílaba tónica "pla" — es esdrújula.',
-                    'Sílaba tónica "ne" — es sobresdrújula.',
-                    'Sílaba tónica "ta" — es grave (o llana) y no lleva tilde porque termina en vocal.',
-                    'Sílaba tónica "rio" — es aguda y lleva tilde.'
-                ],
-                correctIndex: 2,
-                wrongReasons: [
-                    'Incorrecto: no pronunciamos "PLA-ne-ta-rio"; la fuerza de voz recae en la penúltima sílaba ("ta").',
-                    'Incorrecto: "ne" es una sílaba átona (sin fuerza de voz); la mayor intensidad está en "ta".',
-                    '',
-                    'Incorrecto: "rio" es una sola sílaba átona con diptongo al final; si fuera aguda terminada en vocal se pronunciaría "planeta-RIÓ".'
-                ],
-                ruleExplanation: 'En "pla-ne-TA-rio", la sílaba tónica es la penúltima ("ta"), por lo que es una palabra grave o llana. Como termina en vocal ("o"), no lleva tilde.'
-            },
-            {
-                category: 'Palabras Agudas',
-                difficulty: 'Básico',
-                question: '¿Cuál de las siguientes palabras agudas DEBE llevar tilde según las reglas generales?',
-                options: [
-                    'Catedral',
-                    'Compas (instrumento o ritmo)',
-                    'Reloj',
-                    'Virrey'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "catedral" es aguda (ca-te-DRAL), pero termina en consonante "-l" (distinta de n, s o vocal), por lo tanto no lleva tilde.',
-                    '',
-                    'Incorrecto: "reloj" es aguda (re-LOJ), pero termina en "-j", así que no lleva tilde.',
-                    'Incorrecto: según la Ortografía de la RAE (2010), las palabras agudas terminadas en "-y" (como virrey, convoy) no llevan tilde.'
-                ],
-                ruleExplanation: 'Las palabras agudas tienen la sílaba tónica en el último lugar y llevan tilde únicamente cuando terminan en vocal, "-n" o "-s" (ej. compás, canción, correré).'
-            },
-            {
-                category: 'Palabras Agudas (Excepción)',
-                difficulty: 'Avanzado',
-                question: '¿Por qué la palabra aguda "robots" se escribe SIN tilde a pesar de terminar en "-s"?',
-                options: [
-                    'Porque es una palabra extranjera y ninguna lleva tilde.',
-                    'Porque es una palabra grave terminada en "-s".',
-                    'Porque la "-s" final está precedida por otra consonante ("t").',
-                    'Porque tiene dos vocales iguales.'
-                ],
-                correctIndex: 2,
-                wrongReasons: [
-                    'Incorrecto: los extranjerismos adaptados al español sí siguen las reglas generales de acentuación (como "búnker" o "sándwich").',
-                    'Incorrecto: la fuerza de voz de "ro-BOTS" recae en la última sílaba, por lo que es una palabra aguda, no grave.',
-                    '',
-                    'Incorrecto: la repetición de vocales en sílabas distintas no influye en la regla de acentuación de las agudas.'
-                ],
-                ruleExplanation: 'Las palabras agudas terminadas en "-s" precedida por otra consonante (como robots, tictacs, zigzags, confort) NO llevan tilde.'
-            },
-            {
-                category: 'Palabras Graves o Llanas',
-                difficulty: 'Básico',
-                question: 'Selecciona la palabra grave (llana) que está correctamente escrita CON tilde:',
-                options: [
-                    'Estepa',
-                    'Cesped',
-                    'Césped',
-                    'Cabéllo'
-                ],
-                correctIndex: 2,
-                wrongReasons: [
-                    'Incorrecto: "estepa" (es-TE-pa) es grave, pero termina en vocal ("a"), así que no lleva tilde.',
-                    'Incorrecto: a "cesped" le falta la tilde obligatoria; es grave (CÉS-ped) y termina en consonante "-d".',
-                    '',
-                    'Incorrecto: "cabello" (ca-BE-llo) es grave terminada en vocal ("o"), por lo que nunca debe llevar tilde.'
-                ],
-                ruleExplanation: 'Las palabras graves tienen la sílaba tónica en el penúltimo lugar y llevan tilde cuando terminan en cualquier consonante que NO sea "-n" ni "-s" (ej. césped, árbol, dólar, Bolívar).'
-            },
-            {
-                category: 'Palabras Graves (Excepción)',
-                difficulty: 'Avanzado',
-                question: '¿Cuál de estas palabras graves terminadas en "-s" SÍ debe llevar tilde?',
-                options: [
-                    'Examenes',
-                    'Biceps',
-                    'Crisis',
-                    'Lunes'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "exámenes" lleva tilde porque al pasar al plural se convierte en palabra esdrújula (e-XÁ-me-nes), no porque sea grave.',
-                    '',
-                    'Incorrecto: "crisis" (CRI-sis) es grave terminada en "-s" precedida de vocal, por lo que no lleva tilde.',
-                    'Incorrecto: "lunes" (LU-nes) es grave terminada en "-s" simple, así que no lleva tilde.'
-                ],
-                ruleExplanation: 'Cuando una palabra grave termina en "-s" precedida de otra consonante (como bíceps, fórceps, cómics, récord), SÍ lleva tilde.'
-            },
-            {
-                category: 'Palabras Esdrújulas',
-                difficulty: 'Básico',
-                question: '¿Cuál es la regla ortográfica para las palabras esdrújulas (como "sábado", "análisis" o "helicóptero")?',
-                options: [
-                    'Solo llevan tilde si terminan en vocal.',
-                    'Llevan tilde únicamente cuando no terminan en "-n" ni "-s".',
-                    'Siempre llevan tilde en la sílaba tónica, sin excepción.',
-                    'Nunca llevan tilde si tienen más de cuatro sílabas.'
-                ],
-                correctIndex: 2,
-                wrongReasons: [
-                    'Incorrecto: esa condición no aplica a las esdrújulas; "análisis" termina en "-s" y "déficit" en "-t", y ambas llevan tilde.',
-                    'Incorrecto: esa es la regla de las palabras graves o llanas, no de las esdrújulas.',
-                    '',
-                    'Incorrecto: la cantidad total de sílabas no impide la tilde; "he-li-CÓP-te-ro" tiene cinco sílabas y lleva tilde.'
-                ],
-                ruleExplanation: 'Todas las palabras esdrújulas (cuya sílaba tónica es la antepenúltima) llevan tilde siempre, sin importar en qué letra terminen.'
-            },
-            {
-                category: 'Palabras Sobresdrújulas',
-                difficulty: 'Intermedio',
-                question: 'Identifica la palabra sobresdrújula correctamente escrita:',
-                options: [
-                    'Digamelo',
-                    'Cómetelo',
-                    'Ordénaselo sin tilde (Ordenaselo)',
-                    'Compratelo'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "dígamelo" (DÍ-ga-me-lo) es sobresdrújula y le falta la tilde obligatoria en la "í".',
-                    '',
-                    'Incorrecto: "ordénaselo" (or-DÉ-na-se-lo) tiene la fuerza de voz antes de la antepenúltima sílaba, por lo que exige tilde.',
-                    'Incorrecto: "cómpratelo" (CÓM-pra-te-lo) es sobresdrújula y siempre debe llevar tilde.'
-                ],
-                ruleExplanation: 'Las palabras sobresdrújulas tienen la sílaba tónica antes de la antepenúltima sílaba y, al igual que las esdrújulas, siempre llevan tilde.'
-            },
-            {
-                category: 'Monosílabos',
-                difficulty: 'Intermedio',
-                question: 'Según la Ortografía de la RAE (2010), ¿cuál de estos grupos de monosílabos se escribe completamente SIN tilde?',
-                options: [
-                    'Fé, pié, guión, dió',
-                    'Fe, pie, guion, dio',
-                    'Sol, mes, fuí, ruín',
-                    'Vi, di, ti, él (pronombre)'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "fe", "pie", "guion" y "dio" son monosílabos (tienen una sola sílaba ortográfica) y jamás llevan tilde.',
-                    '',
-                    'Incorrecto: "fui" y "ruin" son monosílabos con diptongo y se escriben sin tilde.',
-                    'Incorrecto: "él" (pronombre personal) sí lleva tilde diacrítica para diferenciarse del artículo "el".'
-                ],
-                ruleExplanation: 'Por regla general, los monosílabos (palabras de una sola sílaba como fe, pie, sol, dio, fui, guion, mes) nunca llevan tilde, salvo en los casos de tilde diacrítica.'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Básico',
-                question: 'Completa correctamente la oración: "___ profesor dijo que ___ entregaría las notas hoy."',
-                options: [
-                    'Él / el',
-                    'El / él',
-                    'El / el',
-                    'Él / él'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: el primer "el" acompaña al sustantivo "profesor" (es artículo, va sin tilde) y el segundo sustituye a la persona (es pronombre, lleva tilde).',
-                    '',
-                    'Incorrecto: el segundo "él" funciona como pronombre personal (equivale a "esa persona"), por lo que debe llevar tilde diacrítica.',
-                    'Incorrecto: "Él profesor" es erróneo porque delante de un sustantivo ("profesor") se usa el artículo "el" sin tilde.'
-                ],
-                ruleExplanation: '"El" sin tilde es artículo masculino ("El profesor"), mientras que "él" con tilde es pronombre personal ("él entregaría").'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Básico',
-                question: 'Elige la opción correcta: "___ sabes que ___ cuaderno está sobre la mesa."',
-                options: [
-                    'Tu / tú',
-                    'Tú / tu',
-                    'Tu / tu',
-                    'Tú / tú'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: pusiste las tildes al revés. El primero es pronombre personal ("Tú") y el segundo es adjetivo posesivo ("tu cuaderno").',
-                    '',
-                    'Incorrecto: el primer "tú" funciona como sujeto (pronombre personal) y exige tilde diacrítica.',
-                    'Incorrecto: "tú cuaderno" es incorrecto porque delante de un sustantivo el posesivo "tu" nunca lleva tilde.'
-                ],
-                ruleExplanation: '"Tú" con tilde es pronombre personal ("Tú sabes"), y "tu" sin tilde es posesivo ("tu cuaderno").'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Intermedio',
-                question: '¿En cuál oración están bien empleadas las palabras "mi" y "mí"?',
-                options: [
-                    'A mi me gusta tocar en mí guitarra.',
-                    'Ese regalo es para mí, no para mi hermano.',
-                    'Para mi, el acorde de mí menor suena bien.',
-                    'Mí casa está cerca de ti.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "A mí" debe llevar tilde (pronombre personal) y "mi guitarra" va sin tilde (posesivo).',
-                    '',
-                    'Incorrecto: "Para mí" lleva tilde (pronombre), mientras que la nota musical "mi" se escribe sin tilde.',
-                    'Incorrecto: "Mi casa" usa el posesivo "mi", que nunca lleva tilde.'
-                ],
-                ruleExplanation: '"Mí" lleva tilde únicamente cuando es pronombre personal ("para mí"). Va sin tilde cuando es posesivo ("mi hermano") o nota musical ("en mi menor").'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Básico',
-                question: 'Selecciona la frase escrita con ortografía impecable:',
-                options: [
-                    '¿Quieres que té sirva una taza de te?',
-                    '¿Quieres que te sirva una taza de té?',
-                    '¿Quieres que te sirva una taza de te?',
-                    '¿Quieres que té sirva una taza de té?'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: intercambiaste las formas; el pronombre "te" va sin tilde y la bebida "té" lleva tilde.',
-                    '',
-                    'Incorrecto: al sustantivo "té" (infusión/bebida) le falta su tilde diacrítica.',
-                    'Incorrecto: el primer "te" es pronombre personal ("a ti") y no lleva tilde.'
-                ],
-                ruleExplanation: '"Té" lleva tilde cuando se refiere a la planta o infusión ("una taza de té"), y va sin tilde ("te") cuando es pronombre personal.'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Avanzado',
-                question: 'En "Quiso ayudarlo, mas no pudo hacerlo más rápido", ¿por qué el primer "mas" no lleva tilde y el segundo sí?',
-                options: [
-                    'Porque el primero equivale a "pero" (conjunción adversativa) y el segundo indica cantidad.',
-                    'Es un error; ambos deberían llevar tilde.',
-                    'Porque el primero es un verbo y el segundo es un sustantivo.',
-                    'Porque "mas" nunca lleva tilde al principio de una cláusula.'
-                ],
-                correctIndex: 0,
-                wrongReasons: [
-                    '',
-                    'Incorrecto: no es un error; "mas" sin tilde es una conjunción culta que significa "pero".',
-                    'Incorrecto: ninguno de los dos es verbo ni sustantivo; son conjunción y adverbio respectivamente.',
-                    'Incorrecto: la posición no determina la tilde, sino su función gramatical (conjunción vs. adverbio de cantidad).'
-                ],
-                ruleExplanation: '"Mas" sin tilde es conjunción adversativa equivalente a "pero" ("mas no pudo"), mientras que "más" con tilde es adverbio de cantidad ("más rápido").'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Intermedio',
-                question: 'Completa adecuadamente: "___ sé que hoy ___ habrá clase de ortografía."',
-                options: [
-                    'Si / si',
-                    'Sí / sí',
-                    'Si / sí',
-                    'Sí / si'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: ambos funcionan como adverbios de afirmación, por lo que los dos llevan tilde.',
-                    '',
-                    'Incorrecto: el primer "Sí" también es una afirmación enfática y requiere tilde diacrítica.',
-                    'Incorrecto: el segundo "sí" afirma que habrá clase ("sí habrá"), así que también lleva tilde.'
-                ],
-                ruleExplanation: '"Sí" lleva tilde cuando es adverbio de afirmación o pronombre personal ("habla de sí mismo"). Va sin tilde cuando es conjunción condicional ("Si llueve...") o nota musical.'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Intermedio',
-                question: '¿Cuál oración emplea correctamente "de" y "dé"?',
-                options: [
-                    'Ojalá nos de un poco dé tiempo.',
-                    'Ojalá nos dé un poco de tiempo.',
-                    'Ojalá nos de un poco de tiempo.',
-                    'Ojalá nos dé un poco dé tiempo.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: pusiste las tildes al revés; "dé" (verbo dar) lleva tilde y "de" (preposición) va sin tilde.',
-                    '',
-                    'Incorrecto: "dé" es una forma conjugada del verbo "dar" y necesita tilde diacrítica para distinguirse de la preposición.',
-                    'Incorrecto: "de tiempo" usa una preposición, la cual nunca lleva tilde.'
-                ],
-                ruleExplanation: '"Dé" lleva tilde cuando proviene del verbo "dar" ("nos dé"), y va sin tilde ("de") cuando es preposición ("un poco de tiempo").'
-            },
-            {
-                category: 'Tilde Diacrítica',
-                difficulty: 'Intermedio',
-                question: 'Elige la opción correcta: "Yo no ___ por qué ___ fue tan temprano."',
-                options: [
-                    'se / sé',
-                    'sé / se',
-                    'se / se',
-                    'sé / sé'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "sé" (del verbo saber) lleva tilde y "se" (pronombre personal) va sin tilde.',
-                    '',
-                    'Incorrecto: el primer "sé" corresponde al verbo "saber" y requiere tilde diacrítica.',
-                    'Incorrecto: el segundo "se" es un pronombre personal ("se fue"), por lo que no lleva tilde.'
-                ],
-                ruleExplanation: '"Sé" lleva tilde cuando es forma del verbo "saber" ("Yo no sé") o del verbo "ser" ("Sé amable"). Va sin tilde ("se") cuando es pronombre.'
-            },
-            {
-                category: 'Tilde Diacrítica (Aun / Aún)',
-                difficulty: 'Avanzado',
-                question: 'Completa la frase: "___ no ha llegado el instructor, pero ___ los aprendices más puntuales esperan."',
-                options: [
-                    'Aun / aún',
-                    'Aún / aun',
-                    'Aún / aún',
-                    'Aun / aun'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: están invertidos; el primero significa "todavía" (con tilde) y el segundo significa "incluso" (sin tilde).',
-                    '',
-                    'Incorrecto: el segundo "aun" equivale a "incluso" o "hasta", por lo que debe escribirse sin tilde.',
-                    'Incorrecto: el primer "Aún" significa "todavía" ("Todavía no ha llegado") y lleva tilde obligatoria.'
-                ],
-                ruleExplanation: '"Aún" lleva tilde cuando puede sustituirse por "todavía" ("Aún no ha llegado"), y se escribe sin tilde ("aun") cuando equivale a "incluso, hasta o también".'
-            },
-            {
-                category: 'Normativa RAE Vigente',
-                difficulty: 'Intermedio',
-                question: 'Según la Ortografía vigente (RAE 2010) citada en la guía del SENA, ¿cómo se escriben "solo", "este" y "3 o 4 días"?',
-                options: [
-                    'Sólo trabaja hoy; éste libro es mío; 3 ó 4 días.',
-                    'Solo trabaja hoy; este libro es mío; 3 o 4 días.',
-                    'Sólo trabaja hoy; este libro es mío; 3 ó 4 días.',
-                    'Solo trabaja hoy; éste libro es mío; 3 o 4 días.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: la RAE eliminó la tilde diacrítica en el adverbio "solo", en los demostrativos ("este, ese, aquel") y en la conjunción "o" entre cifras.',
-                    '',
-                    'Incorrecto: ni "solo" ni la conjunción "o" entre números ("3 o 4") deben llevar tilde en la ortografía vigente.',
-                    'Incorrecto: los pronombres y determinantes demostrativos ("este, ese, aquel") nunca llevan tilde.'
-                ],
-                ruleExplanation: 'De acuerdo con la Ortografía de 2010, no deben llevar tilde ni la palabra "solo", ni los demostrativos ("este, ese, aquel"), ni la conjunción disyuntiva "o" aunque vaya entre números.'
-            },
-            {
-                category: 'Interrogativos y Exclamativos',
-                difficulty: 'Intermedio',
-                question: '¿En cuál de estas oraciones se emplea correctamente la tilde en interrogativos indirectos?',
-                options: [
-                    'No sabemos cual fue el motivo ni cuando llegará.',
-                    'No sabemos cuál fue el motivo ni cuándo llegará.',
-                    'El libro qué leíste ayer es muy bueno.',
-                    'Cuando llegues a casa, me avisas.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: aunque no haya signos "¿?", la oración es una interrogativa indirecta y exige tilde en "cuál" y "cuándo".',
-                    '',
-                    'Incorrecto: en "El libro que leíste", la palabra "que" es un pronombre relativo átono (sin sentido interrogativo) y va sin tilde.',
-                    'Incorrecto: en "Cuando llegues", la palabra "cuando" es una conjunción temporal átona y no lleva tilde.'
-                ],
-                ruleExplanation: 'Las palabras "qué, cuál, quién, cómo, cuándo, cuánto, dónde, adónde" llevan tilde siempre que tengan sentido interrogativo o exclamativo, tanto en preguntas directas (¿...?) como indirectas.'
-            },
-            {
-                category: 'Diptongos',
-                difficulty: 'Intermedio',
-                question: 'En los diptongos formados por dos vocales cerradas distintas (iu, ui), como en "cuídate" o "lingüístico", ¿dónde se coloca la tilde?',
-                options: [
-                    'Siempre sobre la primera vocal cerrada.',
-                    'Siempre sobre la segunda vocal cerrada, si le corresponde por regla general.',
-                    'Nunca llevan tilde porque son vocales cerradas.',
-                    'Se colocan dos tildes, una en cada vocal.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: si se pusiera en la primera vocal ("cúidate"), se alteraría la regla ortográfica de los diptongos homogéneos.',
-                    '',
-                    'Incorrecto: los diptongos formados por dos vocales cerradas (ui, iu) sí llevan tilde cuando lo exigen las reglas de agudas, graves o esdrújulas.',
-                    'Incorrecto: en español ninguna palabra lleva dos tildes.'
-                ],
-                ruleExplanation: 'En los diptongos formados por dos vocales cerradas distintas (iu, ui), cuando la palabra debe llevar tilde (como las esdrújulas cuí-da-te o lin-güís-ti-co), la tilde se coloca siempre sobre la segunda vocal.'
-            },
-            {
-                category: 'Triptongos',
-                difficulty: 'Avanzado',
-                question: '¿Cuál de estas palabras con triptongo está correctamente tildada?',
-                options: [
-                    'Estudíais',
-                    'Estudiáis',
-                    'Estudiaís',
-                    'Bueý'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: en un triptongo (cerrada + abierta + cerrada), la tilde nunca recae sobre la primera vocal cerrada.',
-                    '',
-                    'Incorrecto: la tilde debe ir sobre la vocal abierta ("a"), no sobre la vocal cerrada final ("i").',
-                    'Incorrecto: "buey" es un monosílabo terminado en "-y" y nunca lleva tilde.'
-                ],
-                ruleExplanation: 'Los triptongos (vocal cerrada + vocal abierta + vocal cerrada en una misma sílaba) siguen las reglas generales y llevan siempre la tilde sobre la vocal abierta (ej. estudiáis, amortiguáis, apacigüéis).'
-            },
-            {
-                category: 'Hiato Acentual',
-                difficulty: 'Intermedio',
-                question: '¿Por qué palabras como "río", "maúlla" y "geografía" llevan tilde aunque sean graves terminadas en vocal?',
-                options: [
-                    'Porque son palabras esdrújulas.',
-                    'Porque tienen una vocal cerrada tónica (í, ú) junto a una vocal abierta (a, e, o), formando un hiato que exige tilde.',
-                    'Porque llevan tilde diacrítica.',
-                    'Porque todas las palabras que empiezan por "geo-" llevan tilde.'
-                ],
-                correctIndex: 1,
-                wrongReasons: [
-                    'Incorrecto: "rí-o" (2 sílabas) y "ma-ú-lla" (3 sílabas) son palabras graves, no esdrújulas.',
-                    '',
-                    'Incorrecto: no es tilde diacrítica para diferenciar significados, sino tilde de hiato acentual.',
-                    'Incorrecto: palabras como "geología" llevan tilde por el hiato "-ía", pero "geólogo" la lleva por ser esdrújula.'
-                ],
-                ruleExplanation: 'Cuando una vocal cerrada (i, u) tónica se une a una vocal abierta (a, e, o), se rompe el diptongo (hiato) y la vocal cerrada lleva tilde siempre, por encima de las reglas generales (ej. río, maúlla, país, baúl).'
-            },
-            {
-                category: 'Uso de Mayúsculas',
-                difficulty: 'Básico',
-                question: 'Respecto al uso de tildes en las letras mayúsculas, ¿qué establece la Real Academia Española?',
-                options: [
-                    'Las letras mayúsculas nunca llevan tilde.',
-                    'Solo llevan tilde las mayúsculas iniciales, pero no si toda la palabra está en mayúsculas.',
-                    'El empleo de la mayúscula no exime de poner tilde cuando así lo exijan las reglas de acentuación.',
-                    'Es opcional poner tilde en nombres propios escritos en mayúscula.'
-                ],
-                correctIndex: 2,
-                wrongReasons: [
-                    'Incorrecto: ese es un mito muy extendido pero falso; la RAE indica que las mayúsculas se tildan igual que las minúsculas.',
-                    'Incorrecto: tanto las mayúsculas iniciales (Álvaro) como las palabras escritas enteramente en mayúsculas (SÁNCHEZ) deben llevar tilde.',
-                    '',
-                    'Incorrecto: no es opcional; omitir la tilde en una mayúscula es una falta de ortografía.'
-                ],
-                ruleExplanation: 'Como destaca la guía del SENA (Figura 2), el uso de letras mayúsculas NO exime de poner tildes (ejemplos: Álvaro, SÁNCHEZ, ÁFRICA).'
-            }
-        ];
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
 
-        const AVATARS = ['🦊', '🦉', '🦁', '🐼'];
+    <!-- ==================== PANTALLA 1: CONFIGURACIÓN ==================== -->
+    <section id="setup-screen" class="animate-pop-in">
+      <div class="card setup-card">
+        <div class="setup-header">
+          <span class="pill-tag">✨ Modo Individual o Multijugador (1 a 4 personas)</span>
+          <h2 class="setup-title">Configura tu partida</h2>
+          <p class="setup-desc">
+            Pon a prueba tu dominio sobre sílabas tónicas, agudas, graves, esdrújulas, hiatos, diptongos, tilde diacrítica y palabras compuestas.
+          </p>
+        </div>
 
-        let setupState = {
-            playerCount: 2,
-            roundsPerPlayer: 5,
-            names: ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4']
-        };
+        <!-- Paso 1: Cantidad de jugadores -->
+        <div class="form-group">
+          <label class="form-label">1. ¿Cuántos jugadores participarán?</label>
+          <div class="grid-4" id="player-count-selector">
+            <button type="button" onclick="setPlayerCount(1)" data-count="1" class="count-btn">
+              <span class="count-emoji">👤</span>
+              <span>1 Jugador</span>
+            </button>
+            <button type="button" onclick="setPlayerCount(2)" data-count="2" class="count-btn">
+              <span class="count-emoji">👥</span>
+              <span>2 Jugadores</span>
+            </button>
+            <button type="button" onclick="setPlayerCount(3)" data-count="3" class="count-btn">
+              <span class="count-emoji">👨‍👩‍👦</span>
+              <span>3 Jugadores</span>
+            </button>
+            <button type="button" onclick="setPlayerCount(4)" data-count="4" class="count-btn">
+              <span class="count-emoji">👨‍👩‍👧‍👦</span>
+              <span>4 Jugadores</span>
+            </button>
+          </div>
+        </div>
 
-        let gameState = {
-            players: [],
-            questionDeck: [],
-            totalTurns: 0,
-            completedTurns: 0,
-            currentPlayerIndex: 0,
-            currentQuestion: null,
-            answered: false,
-            soundEnabled: true
-        };
+        <!-- Paso 2: Nombres de los jugadores -->
+        <div class="form-group">
+          <label class="form-label">2. Personaliza los nombres</label>
+          <div id="player-inputs-container" class="grid-2"></div>
+        </div>
 
-        let audioCtx = null;
-        function playTone(type) {
-            if (!gameState.soundEnabled) return;
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+        <!-- Paso 3: Rondas por jugador -->
+        <div class="form-group">
+          <label class="form-label">3. Rondas por jugador</label>
+          <div class="grid-3" id="rounds-selector">
+            <button type="button" onclick="setRoundsPerPlayer(3)" data-rounds="3" class="round-btn">
+              <div class="round-title">3 Rondas</div>
+              <div class="round-sub">Partida Rápida</div>
+            </button>
+            <button type="button" onclick="setRoundsPerPlayer(5)" data-rounds="5" class="round-btn">
+              <div class="round-title">5 Rondas</div>
+              <div class="round-sub">Desafío Estándar</div>
+            </button>
+            <button type="button" onclick="setRoundsPerPlayer(7)" data-rounds="7" class="round-btn">
+              <div class="round-title">7 Rondas</div>
+              <div class="round-sub">Torneo Experto</div>
+            </button>
+          </div>
+        </div>
 
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+        <!-- Botón Iniciar -->
+        <button type="button" onclick="startGame()" class="btn-primary-large">
+          <span>¡Comenzar Trivia!</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-                if (type === 'correct') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.09);
-                    osc.frequency.setValueAtTime(783.99, now + 0.18);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-                    osc.start(now);
-                    osc.stop(now + 0.42);
-                } else if (type === 'wrong') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(220, now);
-                    osc.frequency.linearRampToValueAtTime(155, now + 0.28);
-                    gain.gain.setValueAtTime(0.14, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-                    osc.start(now);
-                    osc.stop(now + 0.32);
-                } else if (type === 'victory') {
-                    const notes = [523.25, 659.25, 783.99, 1046.50];
-                    notes.forEach((freq, i) => {
-                        const o = audioCtx.createOscillator();
-                        const g = audioCtx.createGain();
-                        o.type = 'triangle';
-                        o.connect(g);
-                        g.connect(audioCtx.destination);
-                        o.frequency.setValueAtTime(freq, now + i * 0.11);
-                        g.gain.setValueAtTime(0.16, now + i * 0.11);
-                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
-                        o.start(now + i * 0.11);
-                        o.stop(now + i * 0.11 + 0.45);
-                    });
-                }
-            } catch (e) { }
+    <!-- ==================== PANTALLA 2: JUEGO EN CURSO ==================== -->
+    <section id="game-screen" class="game-layout hidden">
+
+      <!-- Marcador en Vivo -->
+      <div id="scoreboard" class="scoreboard-grid"></div>
+
+      <!-- Barra de Progreso y Turno Actual -->
+      <div class="card progress-card">
+        <div class="progress-header">
+          <div class="turn-indicator">
+            <span id="turn-avatar" class="turn-indicator-avatar">🦊</span>
+            <div>
+              <span class="turn-indicator-label">Turno actual</span>
+              <span id="turn-player-name" class="turn-indicator-name">Jugador 1</span>
+            </div>
+          </div>
+          <span id="progress-text" class="progress-pill">Pregunta 1 de 10</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Pregunta -->
+      <div id="question-card" class="card question-card animate-pop-in">
+        <div class="question-meta">
+          <span id="q-category" class="badge-category">📚 Categoría</span>
+          <span id="q-difficulty" class="badge-difficulty badge-basic">🟢 Nivel Básico</span>
+        </div>
+
+        <h3 id="q-text" class="question-text">¿Cuál es la palabra correctamente tildada?</h3>
+
+        <div id="options-container" class="options-grid"></div>
+
+        <!-- Panel de Retroalimentación -->
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-body">
+            <div id="feedback-icon" class="feedback-icon">✅</div>
+            <div class="feedback-content">
+              <div class="feedback-header">
+                <h4 id="feedback-title" class="feedback-title">¡Respuesta Correcta!</h4>
+                <span id="feedback-points" class="feedback-points">+100 pts</span>
+              </div>
+              <p id="feedback-wrong-detail" class="feedback-wrong-detail hidden"></p>
+              <div id="feedback-rule-box" class="feedback-rule-box">
+                <span class="feedback-rule-label">📖 Regla Ortográfica (SENA / RAE):</span>
+                <span id="feedback-rule-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-footer">
+            <button id="next-turn-btn" type="button" onclick="nextTurn()" class="btn-next">
+              <span id="next-turn-label">Siguiente Turno</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: PODIO FINAL ==================== -->
+    <section id="podium-screen" class="hidden animate-pop-in">
+      <div class="card podium-card">
+        <div class="trophy-box animate-float">🏆</div>
+        <h2 class="podium-title">¡Partida Finalizada!</h2>
+        <p id="winner-subtitle" class="podium-subtitle">¡Excelente dominio de las reglas de acentuación!</p>
+
+        <div id="final-rankings" class="rankings-list"></div>
+
+        <div class="podium-actions">
+          <button type="button" onclick="restartSamePlayers()" class="btn-rematch">
+            🔄 Revancha (Mismos Jugadores)
+          </button>
+          <button type="button" onclick="resetToSetup()" class="btn-secondary">
+            ⚙️ Cambiar Jugadores o Rondas
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: GUÍA RÁPIDA DE ACENTUACIÓN ==================== -->
+  <div id="guide-modal" class="modal-backdrop hidden">
+    <div class="modal-box animate-pop-in">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">📘 Guía Rápida de Acentuación y Tildes (SENA / RAE)</h3>
+          <p class="modal-subtitle">Consulta las reglas clave antes o durante la partida</p>
+        </div>
+        <button type="button" onclick="toggleGuideModal(false)" class="modal-close">✕</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="grid-2">
+          <div class="guide-box guide-indigo">
+            <h4>1. Acento vs. Tilde</h4>
+            <p>
+              <strong>Acento prosódico:</strong> mayor fuerza de voz en una sílaba (todas las palabras polisílabas lo tienen).<br />
+              <strong>Tilde (acento gráfico):</strong> rayita oblicua (´) que se escribe según las reglas ortográficas.
+            </p>
+          </div>
+          <div class="guide-box guide-emerald">
+            <h4>2. Monosílabos y Mayúsculas</h4>
+            <p>
+              Los <strong>monosílabos</strong> nunca llevan tilde por regla general (<em>fe, pie, sol, dio, guion</em>), salvo tilde diacrítica.<br />
+              Las <strong>mayúsculas</strong> siempre llevan tilde si les corresponde (<em>Álvaro, SÁNCHEZ</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Clase</th>
+                <th>Sílaba Tónica</th>
+                <th>¿Cuándo lleva tilde?</th>
+                <th>Ejemplos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Agudas</strong></td>
+                <td>Última</td>
+                <td>Si terminan en <strong>vocal, -n o -s</strong> (no precedida de consonante).</td>
+                <td><em>canción, correré, compás</em> (sin tilde: <em>reloj, robots, virrey</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Graves (Llanas)</strong></td>
+                <td>Penúltima</td>
+                <td>Si terminan en consonante <strong>distinta de -n o -s</strong> (o en grupo consonántico como <em>-ps</em>).</td>
+                <td><em>césped, árbol, dólar, bíceps</em> (sin tilde: <em>cabello, estepa</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Esdrújulas</strong></td>
+                <td>Antepenúltima</td>
+                <td><strong>Siempre</strong> llevan tilde.</td>
+                <td><em>sábado, rápido, análisis, helicóptero</em></td>
+              </tr>
+              <tr>
+                <td><strong>Sobresdrújulas</strong></td>
+                <td>Anterior a la antepenúltima</td>
+                <td><strong>Siempre</strong> llevan tilde.</td>
+                <td><em>dígamelo, cómetelo, ordénaselo</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="guide-box guide-amber">
+            <h4>3. Diptongos, Triptongos e Hiatos</h4>
+            <ul class="guide-list">
+              <li><strong>Diptongo:</strong> vocal abierta (a, e, o) + cerrada átona (i, u), o dos cerradas distintas. Tilde en la abierta (<em>acción</em>) o en la segunda cerrada (<em>cuídate, lingüístico</em>).</li>
+              <li><strong>Triptongo:</strong> cerrada + abierta + cerrada. Tilde en la abierta (<em>estudiáis, apacigüéis</em>).</li>
+              <li><strong>Hiato acentual:</strong> si la vocal cerrada (i, u) es tónica junto a una abierta, <strong>siempre lleva tilde</strong> (<em>río, maúlla, geografía</em>).</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-violet">
+            <h4>4. Tilde Diacrítica Clave</h4>
+            <ul class="guide-list">
+              <li><strong>él / tú / mí</strong> (pronombres) vs <strong>el / tu / mi</strong> (artículo/posesivos).</li>
+              <li><strong>té</strong> (bebida) vs <strong>te</strong> (pronombre) | <strong>dé</strong> (verbo dar) vs <strong>de</strong> (preposición).</li>
+              <li><strong>sé</strong> (saber/ser) vs <strong>se</strong> (pronombre) | <strong>más</strong> (cantidad) vs <strong>mas</strong> (pero).</li>
+              <li><strong>sí</strong> (afirmación/pronombre) vs <strong>si</strong> (condición/nota).</li>
+              <li><strong>aún</strong> (todavía) vs <strong>aun</strong> (incluso). <em>Solo</em> y <em>este/ese/aquel</em> ya no llevan tilde.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="guide-box guide-indigo">
+            <h4>5. Adverbios en -mente y Enclíticos</h4>
+            <ul class="guide-list">
+              <li><strong>Adverbios en -mente:</strong> conservan la tilde solo si el adjetivo original la tenía (<em>fácilmente, rápidamente</em> vs. <em>suavemente, felizmente</em>).</li>
+              <li><strong>Verbos con enclíticos (me, te, se, lo, nos):</strong> se rigen por las reglas generales al unirse (<em>cayó + se → cayose</em> pierde tilde; <em>da + me + lo → dámelo</em> gana tilde).</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-emerald">
+            <h4>6. Palabras Compuestas (Con y Sin Guion)</h4>
+            <ul class="guide-list">
+              <li><strong>Sin guion:</strong> funcionan como una sola palabra nueva; la primera pierde su tilde (<em>décimo + séptimo → decimoséptimo</em>; <em>balón + cesto → baloncesto</em>; <em>corta + uñas → cortaúñas</em>).</li>
+              <li><strong>Con guion:</strong> cada término conserva su acentuación original de manera independiente (<em>teórico-práctico, físico-químico, franco-alemán</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" onclick="toggleGuideModal(false)" class="btn-modal-ok">
+          ¡Entendido, volver al juego!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA DEL JUEGO Y BANCO DE PREGUNTAS ==================== -->
+  <script>
+    const QUESTION_BANK = [
+      {
+        category: 'Conceptos Fundamentales',
+        difficulty: 'Básico',
+        question: '¿Cuál es la diferencia exacta entre "acento" (prosódico) y "tilde" (acento gráfico)?',
+        options: [
+          'Son exactamente lo mismo y todas las palabras llevan ambos.',
+          'El acento es la mayor fuerza de voz en una sílaba; la tilde es la rayita (´) que se escribe según las reglas.',
+          'La tilde se usa en todas las palabras polisílabas y el acento solo en los monosílabos.',
+          'El acento solo existe en palabras agudas y la tilde solo en las esdrújulas.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: no son sinónimos. Todas las palabras polisílabas tienen acento prosódico (fuerza de voz), pero la mayoría se escriben sin tilde.',
+          '',
+          'Incorrecto: ocurre justo al revés; por regla general los monosílabos no llevan tilde y solo unas pocas palabras polisílabas llevan tilde.',
+          'Incorrecto: tanto el acento prosódico como la tilde pueden aparecer en palabras agudas, graves, esdrújulas y sobresdrújulas.'
+        ],
+        ruleExplanation: 'Según la RAE y el material del SENA, el acento prosódico es el relieve o mayor fuerza de pronunciación de la sílaba tónica, mientras que la tilde es el signo gráfico (´) que representa ese acento cuando las reglas ortográficas lo exigen.'
+      },
+      {
+        category: 'Sílaba Tónica',
+        difficulty: 'Básico',
+        question: 'En la palabra "planetario" (pla-ne-ta-rio), ¿cuál es la sílaba tónica y qué clase de palabra es?',
+        options: [
+          'Sílaba tónica "pla" — es esdrújula.',
+          'Sílaba tónica "ne" — es sobresdrújula.',
+          'Sílaba tónica "ta" — es grave (o llana) y no lleva tilde porque termina en vocal.',
+          'Sílaba tónica "rio" — es aguda y lleva tilde.'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: no pronunciamos "PLA-ne-ta-rio"; la fuerza de voz recae en la penúltima sílaba ("ta").',
+          'Incorrecto: "ne" es una sílaba átona (sin fuerza de voz); la mayor intensidad está en "ta".',
+          '',
+          'Incorrecto: "rio" es una sola sílaba átona con diptongo al final; si fuera aguda terminada en vocal se pronunciaría "planeta-RIÓ".'
+        ],
+        ruleExplanation: 'En "pla-ne-TA-rio", la sílaba tónica es la penúltima ("ta"), por lo que es una palabra grave o llana. Como termina en vocal ("o"), no lleva tilde.'
+      },
+      {
+        category: 'Palabras Agudas',
+        difficulty: 'Básico',
+        question: '¿Cuál de las siguientes palabras agudas DEBE llevar tilde según las reglas generales?',
+        options: [
+          'Catedral',
+          'Compas (instrumento o ritmo)',
+          'Reloj',
+          'Virrey'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "catedral" es aguda (ca-te-DRAL), pero termina en consonante "-l" (distinta de n, s o vocal), por lo tanto no lleva tilde.',
+          '',
+          'Incorrecto: "reloj" es aguda (re-LOJ), pero termina en "-j", así que no lleva tilde.',
+          'Incorrecto: según la Ortografía de la RAE (2010), las palabras agudas terminadas en "-y" (como virrey, convoy) no llevan tilde.'
+        ],
+        ruleExplanation: 'Las palabras agudas tienen la sílaba tónica en el último lugar y llevan tilde únicamente cuando terminan en vocal, "-n" o "-s" (ej. compás, canción, correré).'
+      },
+      {
+        category: 'Palabras Agudas (Excepción)',
+        difficulty: 'Avanzado',
+        question: '¿Por qué la palabra aguda "robots" se escribe SIN tilde a pesar de terminar en "-s"?',
+        options: [
+          'Porque es una palabra extranjera y ninguna lleva tilde.',
+          'Porque es una palabra grave terminada en "-s".',
+          'Porque la "-s" final está precedida por otra consonante ("t").',
+          'Porque tiene dos vocales iguales.'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: los extranjerismos adaptados al español sí siguen las reglas generales de acentuación (como "búnker" o "sándwich").',
+          'Incorrecto: la fuerza de voz de "ro-BOTS" recae en la última sílaba, por lo que es una palabra aguda, no grave.',
+          '',
+          'Incorrecto: la repetición de vocales en sílabas distintas no influye en la regla de acentuación de las agudas.'
+        ],
+        ruleExplanation: 'Las palabras agudas terminadas en "-s" precedida por otra consonante (como robots, tictacs, zigzags, confort) NO llevan tilde.'
+      },
+      {
+        category: 'Palabras Graves o Llanas',
+        difficulty: 'Básico',
+        question: 'Selecciona la palabra grave (llana) que está correctamente escrita CON tilde:',
+        options: [
+          'Estepa',
+          'Cesped',
+          'Césped',
+          'Cabéllo'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: "estepa" (es-TE-pa) es grave, pero termina en vocal ("a"), así que no lleva tilde.',
+          'Incorrecto: a "cesped" le falta la tilde obligatoria; es grave (CÉS-ped) y termina en consonante "-d".',
+          '',
+          'Incorrecto: "cabello" (ca-BE-llo) es grave terminada en vocal ("o"), por lo que nunca debe llevar tilde.'
+        ],
+        ruleExplanation: 'Las palabras graves tienen la sílaba tónica en el penúltimo lugar y llevan tilde cuando terminan en cualquier consonante que NO sea "-n" ni "-s" (ej. césped, árbol, dólar, Bolívar).'
+      },
+      {
+        category: 'Palabras Graves (Excepción)',
+        difficulty: 'Avanzado',
+        question: '¿Cuál de estas palabras graves terminadas en "-s" SÍ debe llevar tilde?',
+        options: [
+          'Examenes',
+          'Biceps',
+          'Crisis',
+          'Lunes'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "exámenes" lleva tilde porque al pasar al plural se convierte en palabra esdrújula (e-XÁ-me-nes), no porque sea grave.',
+          '',
+          'Incorrecto: "crisis" (CRI-sis) es grave terminada en "-s" precedida de vocal, por lo que no lleva tilde.',
+          'Incorrecto: "lunes" (LU-nes) es grave terminada en "-s" simple, así que no lleva tilde.'
+        ],
+        ruleExplanation: 'Cuando una palabra grave termina en "-s" precedida de otra consonante (como bíceps, fórceps, cómics, récord), SÍ lleva tilde.'
+      },
+      {
+        category: 'Palabras Esdrújulas',
+        difficulty: 'Básico',
+        question: '¿Cuál es la regla ortográfica para las palabras esdrújulas (como "sábado", "análisis" o "helicóptero")?',
+        options: [
+          'Solo llevan tilde si terminan en vocal.',
+          'Llevan tilde únicamente cuando no terminan en "-n" ni "-s".',
+          'Siempre llevan tilde en la sílaba tónica, sin excepción.',
+          'Nunca llevan tilde si tienen más de cuatro sílabas.'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: esa condición no aplica a las esdrújulas; "análisis" termina en "-s" y "déficit" en "-t", y ambas llevan tilde.',
+          'Incorrecto: esa es la regla de las palabras graves o llanas, no de las esdrújulas.',
+          '',
+          'Incorrecto: la cantidad total de sílabas no impide la tilde; "he-li-CÓP-te-ro" tiene cinco sílabas y lleva tilde.'
+        ],
+        ruleExplanation: 'Todas las palabras esdrújulas (cuya sílaba tónica es la antepenúltima) llevan tilde siempre, sin importar en qué letra terminen.'
+      },
+      {
+        category: 'Palabras Sobresdrújulas',
+        difficulty: 'Intermedio',
+        question: 'Identifica la palabra sobresdrújula correctamente escrita:',
+        options: [
+          'Digamelo',
+          'Cómetelo',
+          'Ordénaselo sin tilde (Ordenaselo)',
+          'Compratelo'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "dígamelo" (DÍ-ga-me-lo) es sobresdrújula y le falta la tilde obligatoria en la "í".',
+          '',
+          'Incorrecto: "ordénaselo" (or-DÉ-na-se-lo) tiene la fuerza de voz antes de la antepenúltima sílaba, por lo que exige tilde.',
+          'Incorrecto: "cómpratelo" (CÓM-pra-te-lo) es sobresdrújula y siempre debe llevar tilde.'
+        ],
+        ruleExplanation: 'Las palabras sobresdrújulas tienen la sílaba tónica antes de la antepenúltima sílaba y, al igual que las esdrújulas, siempre llevan tilde.'
+      },
+      {
+        category: 'Monosílabos',
+        difficulty: 'Intermedio',
+        question: 'Según la Ortografía de la RAE (2010), ¿cuál de estos grupos de monosílabos se escribe completamente SIN tilde?',
+        options: [
+          'Fé, pié, guión, dió',
+          'Fe, pie, guion, dio',
+          'Sol, mes, fuí, ruín',
+          'Vi, di, ti, él (pronombre)'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "fe", "pie", "guion" y "dio" son monosílabos (tienen una sola sílaba ortográfica) y jamás llevan tilde.',
+          '',
+          'Incorrecto: "fui" y "ruin" son monosílabos con diptongo y se escriben sin tilde.',
+          'Incorrecto: "él" (pronombre personal) sí lleva tilde diacrítica para diferenciarse del artículo "el".'
+        ],
+        ruleExplanation: 'Por regla general, los monosílabos (palabras de una sola sílaba como fe, pie, sol, dio, fui, guion, mes) nunca llevan tilde, salvo en los casos de tilde diacrítica.'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Básico',
+        question: 'Completa correctamente la oración: "___ profesor dijo que ___ entregaría las notas hoy."',
+        options: [
+          'Él / el',
+          'El / él',
+          'El / el',
+          'Él / él'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: el primer "el" acompaña al sustantivo "profesor" (es artículo, va sin tilde) y el segundo sustituye a la persona (es pronombre, lleva tilde).',
+          '',
+          'Incorrecto: el segundo "él" funciona como pronombre personal (equivale a "esa persona"), por lo que debe llevar tilde diacrítica.',
+          'Incorrecto: "Él profesor" es erróneo porque delante de un sustantivo ("profesor") se usa el artículo "el" sin tilde.'
+        ],
+        ruleExplanation: '"El" sin tilde es artículo masculino ("El profesor"), mientras que "él" con tilde es pronombre personal ("él entregaría").'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Básico',
+        question: 'Elige la opción correcta: "___ sabes que ___ cuaderno está sobre la mesa."',
+        options: [
+          'Tu / tú',
+          'Tú / tu',
+          'Tu / tu',
+          'Tú / tú'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: pusiste las tildes al revés. El primero es pronombre personal ("Tú") y el segundo es adjetivo posesivo ("tu cuaderno").',
+          '',
+          'Incorrecto: el primer "tú" funciona como sujeto (pronombre personal) y exige tilde diacrítica.',
+          'Incorrecto: "tú cuaderno" es incorrecto porque delante de un sustantivo el posesivo "tu" nunca lleva tilde.'
+        ],
+        ruleExplanation: '"Tú" con tilde es pronombre personal ("Tú sabes"), y "tu" sin tilde es posesivo ("tu cuaderno").'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Intermedio',
+        question: '¿En cuál oración están bien empleadas las palabras "mi" y "mí"?',
+        options: [
+          'A mi me gusta tocar en mí guitarra.',
+          'Ese regalo es para mí, no para mi hermano.',
+          'Para mi, el acorde de mí menor suena bien.',
+          'Mí casa está cerca de ti.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "A mí" debe llevar tilde (pronombre personal) y "mi guitarra" va sin tilde (posesivo).',
+          '',
+          'Incorrecto: "Para mí" lleva tilde (pronombre), mientras que la nota musical "mi" se escribe sin tilde.',
+          'Incorrecto: "Mi casa" usa el posesivo "mi", que nunca lleva tilde.'
+        ],
+        ruleExplanation: '"Mí" lleva tilde únicamente cuando es pronombre personal ("para mí"). Va sin tilde cuando es posesivo ("mi hermano") o nota musical ("en mi menor").'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Básico',
+        question: 'Selecciona la frase escrita con ortografía impecable:',
+        options: [
+          '¿Quieres que té sirva una taza de te?',
+          '¿Quieres que te sirva una taza de té?',
+          '¿Quieres que te sirva una taza de te?',
+          '¿Quieres que té sirva una taza de té?'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: intercambiaste las formas; el pronombre "te" va sin tilde y la bebida "té" lleva tilde.',
+          '',
+          'Incorrecto: al sustantivo "té" (infusión/bebida) le falta su tilde diacrítica.',
+          'Incorrecto: el primer "te" es pronombre personal ("a ti") y no lleva tilde.'
+        ],
+        ruleExplanation: '"Té" lleva tilde cuando se refiere a la planta o infusión ("una taza de té"), y va sin tilde ("te") cuando es pronombre personal.'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Avanzado',
+        question: 'En "Quiso ayudarlo, mas no pudo hacerlo más rápido", ¿por qué el primer "mas" no lleva tilde y el segundo sí?',
+        options: [
+          'Porque el primero equivale a "pero" (conjunción adversativa) y el segundo indica cantidad.',
+          'Es un error; ambos deberían llevar tilde.',
+          'Porque el primero es un verbo y el segundo es un sustantivo.',
+          'Porque "mas" nunca lleva tilde al principio de una cláusula.'
+        ],
+        correctIndex: 0,
+        wrongReasons: [
+          '',
+          'Incorrecto: no es un error; "mas" sin tilde es una conjunción culta que significa "pero".',
+          'Incorrecto: ninguno de los dos es verbo ni sustantivo; son conjunción y adverbio respectivamente.',
+          'Incorrecto: la posición no determina la tilde, sino su función gramatical (conjunción vs. adverbio de cantidad).'
+        ],
+        ruleExplanation: '"Mas" sin tilde es conjunción adversativa equivalente a "pero" ("mas no pudo"), mientras que "más" con tilde es adverbio de cantidad ("más rápido").'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Intermedio',
+        question: 'Completa adecuadamente: "___ sé que hoy ___ habrá clase de ortografía."',
+        options: [
+          'Si / si',
+          'Sí / sí',
+          'Si / sí',
+          'Sí / si'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: ambos funcionan como adverbios de afirmación, por lo que los dos llevan tilde.',
+          '',
+          'Incorrecto: el primer "Sí" también es una afirmación enfática y requiere tilde diacrítica.',
+          'Incorrecto: el segundo "sí" afirma que habrá clase ("sí habrá"), así que también lleva tilde.'
+        ],
+        ruleExplanation: '"Sí" lleva tilde cuando es adverbio de afirmación o pronombre personal ("habla de sí mismo"). Va sin tilde cuando es conjunción condicional ("Si llueve...") o nota musical.'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Intermedio',
+        question: '¿Cuál oración emplea correctamente "de" y "dé"?',
+        options: [
+          'Ojalá nos de un poco dé tiempo.',
+          'Ojalá nos dé un poco de tiempo.',
+          'Ojalá nos de un poco de tiempo.',
+          'Ojalá nos dé un poco dé tiempo.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: pusiste las tildes al revés; "dé" (verbo dar) lleva tilde y "de" (preposición) va sin tilde.',
+          '',
+          'Incorrecto: "dé" es una forma conjugada del verbo "dar" y necesita tilde diacrítica para distinguirse de la preposición.',
+          'Incorrecto: "de tiempo" usa una preposición, la cual nunca lleva tilde.'
+        ],
+        ruleExplanation: '"Dé" lleva tilde cuando proviene del verbo "dar" ("nos dé"), y va sin tilde ("de") cuando es preposición ("un poco de tiempo").'
+      },
+      {
+        category: 'Tilde Diacrítica',
+        difficulty: 'Intermedio',
+        question: 'Elige la opción correcta: "Yo no ___ por qué ___ fue tan temprano."',
+        options: [
+          'se / sé',
+          'sé / se',
+          'se / se',
+          'sé / sé'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "sé" (del verbo saber) lleva tilde y "se" (pronombre personal) va sin tilde.',
+          '',
+          'Incorrecto: el primer "sé" corresponde al verbo "saber" y requiere tilde diacrítica.',
+          'Incorrecto: el segundo "se" es un pronombre personal ("se fue"), por lo que no lleva tilde.'
+        ],
+        ruleExplanation: '"Sé" lleva tilde cuando es forma del verbo "saber" ("Yo no sé") o del verbo "ser" ("Sé amable"). Va sin tilde ("se") cuando es pronombre.'
+      },
+      {
+        category: 'Tilde Diacrítica (Aun / Aún)',
+        difficulty: 'Avanzado',
+        question: 'Completa la frase: "___ no ha llegado el instructor, pero ___ los aprendices más puntuales esperan."',
+        options: [
+          'Aun / aún',
+          'Aún / aun',
+          'Aún / aún',
+          'Aun / aun'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: están invertidos; el primero significa "todavía" (con tilde) y el segundo significa "incluso" (sin tilde).',
+          '',
+          'Incorrecto: el segundo "aun" equivale a "incluso" o "hasta", por lo que debe escribirse sin tilde.',
+          'Incorrecto: el primer "Aún" significa "todavía" ("Todavía no ha llegado") y lleva tilde obligatoria.'
+        ],
+        ruleExplanation: '"Aún" lleva tilde cuando puede sustituirse por "todavía" ("Aún no ha llegado"), y se escribe sin tilde ("aun") cuando equivale a "incluso, hasta o también".'
+      },
+      {
+        category: 'Normativa RAE Vigente',
+        difficulty: 'Intermedio',
+        question: 'Según la Ortografía vigente (RAE 2010) citada en la guía del SENA, ¿cómo se escriben "solo", "este" y "3 o 4 días"?',
+        options: [
+          'Sólo trabaja hoy; éste libro es mío; 3 ó 4 días.',
+          'Solo trabaja hoy; este libro es mío; 3 o 4 días.',
+          'Sólo trabaja hoy; este libro es mío; 3 ó 4 días.',
+          'Solo trabaja hoy; éste libro es mío; 3 o 4 días.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: la RAE eliminó la tilde diacrítica en el adverbio "solo", en los demostrativos ("este, ese, aquel") y en la conjunción "o" entre cifras.',
+          '',
+          'Incorrecto: ni "solo" ni la conjunción "o" entre números ("3 o 4") deben llevar tilde en la ortografía vigente.',
+          'Incorrecto: los pronombres y determinantes demostrativos ("este, ese, aquel") nunca llevan tilde.'
+        ],
+        ruleExplanation: 'De acuerdo con la Ortografía de 2010, no deben llevar tilde ni la palabra "solo", ni los demostrativos ("este, ese, aquel"), ni la conjunción disyuntiva "o" aunque vaya entre números.'
+      },
+      {
+        category: 'Interrogativos y Exclamativos',
+        difficulty: 'Intermedio',
+        question: '¿En cuál de estas oraciones se emplea correctamente la tilde en interrogativos indirectos?',
+        options: [
+          'No sabemos cual fue el motivo ni cuando llegará.',
+          'No sabemos cuál fue el motivo ni cuándo llegará.',
+          'El libro qué leíste ayer es muy bueno.',
+          'Cuando llegues a casa, me avisas.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: aunque no haya signos "¿?", la oración es una interrogativa indirecta y exige tilde en "cuál" y "cuándo".',
+          '',
+          'Incorrecto: en "El libro que leíste", la palabra "que" es un pronombre relativo átono (sin sentido interrogativo) y va sin tilde.',
+          'Incorrecto: en "Cuando llegues", la palabra "cuando" es una conjunción temporal átona y no lleva tilde.'
+        ],
+        ruleExplanation: 'Las palabras "qué, cuál, quién, cómo, cuándo, cuánto, dónde, adónde" llevan tilde siempre que tengan sentido interrogativo o exclamativo, tanto en preguntas directas (¿...?) como indirectas.'
+      },
+      {
+        category: 'Diptongos',
+        difficulty: 'Intermedio',
+        question: 'En los diptongos formados por dos vocales cerradas distintas (iu, ui), como en "cuídate" o "lingüístico", ¿dónde se coloca la tilde?',
+        options: [
+          'Siempre sobre la primera vocal cerrada.',
+          'Siempre sobre la segunda vocal cerrada, si le corresponde por regla general.',
+          'Nunca llevan tilde porque son vocales cerradas.',
+          'Se colocan dos tildes, una en cada vocal.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: si se pusiera en la primera vocal ("cúidate"), se alteraría la regla ortográfica de los diptongos homogéneos.',
+          '',
+          'Incorrecto: los diptongos formados por dos vocales cerradas (ui, iu) sí llevan tilde cuando lo exigen las reglas de agudas, graves o esdrújulas.',
+          'Incorrecto: en español ninguna palabra lleva dos tildes.'
+        ],
+        ruleExplanation: 'En los diptongos formados por dos vocales cerradas distintas (iu, ui), cuando la palabra debe llevar tilde (como las esdrújulas cuí-da-te o lin-güís-ti-co), la tilde se coloca siempre sobre la segunda vocal.'
+      },
+      {
+        category: 'Triptongos',
+        difficulty: 'Avanzado',
+        question: '¿Cuál de estas palabras con triptongo está correctamente tildada?',
+        options: [
+          'Estudíais',
+          'Estudiáis',
+          'Estudiaís',
+          'Bueý'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: en un triptongo (cerrada + abierta + cerrada), la tilde nunca recae sobre la primera vocal cerrada.',
+          '',
+          'Incorrecto: la tilde debe ir sobre la vocal abierta ("a"), no sobre la vocal cerrada final ("i").',
+          'Incorrecto: "buey" es un monosílabo terminado en "-y" y nunca lleva tilde.'
+        ],
+        ruleExplanation: 'Los triptongos (vocal cerrada + vocal abierta + vocal cerrada en una misma sílaba) siguen las reglas generales y llevan siempre la tilde sobre la vocal abierta (ej. estudiáis, amortiguáis, apacigüéis).'
+      },
+      {
+        category: 'Hiato Acentual',
+        difficulty: 'Intermedio',
+        question: '¿Por qué palabras como "río", "maúlla" y "geografía" llevan tilde aunque sean graves terminadas en vocal?',
+        options: [
+          'Porque son palabras esdrújulas.',
+          'Porque tienen una vocal cerrada tónica (í, ú) junto a una vocal abierta (a, e, o), formando un hiato que exige tilde.',
+          'Porque llevan tilde diacrítica.',
+          'Porque todas las palabras que empiezan por "geo-" llevan tilde.'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "rí-o" (2 sílabas) y "ma-ú-lla" (3 sílabas) son palabras graves, no esdrújulas.',
+          '',
+          'Incorrecto: no es tilde diacrítica para diferenciar significados, sino tilde de hiato acentual.',
+          'Incorrecto: palabras como "geología" llevan tilde por el hiato "-ía", pero "geólogo" la lleva por ser esdrújula.'
+        ],
+        ruleExplanation: 'Cuando una vocal cerrada (i, u) tónica se une a una vocal abierta (a, e, o), se rompe el diptongo (hiato) y la vocal cerrada lleva tilde siempre, por encima de las reglas generales (ej. río, maúlla, país, baúl).'
+      },
+      {
+        category: 'Uso de Mayúsculas',
+        difficulty: 'Básico',
+        question: 'Respecto al uso de tildes en las letras mayúsculas, ¿qué establece la Real Academia Española?',
+        options: [
+          'Las letras mayúsculas nunca llevan tilde.',
+          'Solo llevan tilde las mayúsculas iniciales, pero no si toda la palabra está en mayúsculas.',
+          'El empleo de la mayúscula no exime de poner tilde cuando así lo exijan las reglas de acentuación.',
+          'Es opcional poner tilde en nombres propios escritos en mayúscula.'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: ese es un mito muy extendido pero falso; la RAE indica que las mayúsculas se tildan igual que las minúsculas.',
+          'Incorrecto: tanto las mayúsculas iniciales (Álvaro) como las palabras escritas enteramente en mayúsculas (SÁNCHEZ) deben llevar tilde.',
+          '',
+          'Incorrecto: no es opcional; omitir la tilde en una mayúscula es una falta de ortografía.'
+        ],
+        ruleExplanation: 'Como destaca la guía del SENA (Figura 2), el uso de letras mayúsculas NO exime de poner tildes (ejemplos: Álvaro, SÁNCHEZ, ÁFRICA).'
+      },
+      {
+        category: 'Adverbios en -mente',
+        difficulty: 'Intermedio',
+        question: 'Al formar adverbios terminados en "-mente" a partir de "fácil" y "suave", ¿cuál es la escritura correcta?',
+        options: [
+          'Facilmente y suavemente',
+          'Fácilmente y suávemente',
+          'Fácilmente y suavemente',
+          'Facilmente y suávemente'
+        ],
+        correctIndex: 2,
+        wrongReasons: [
+          'Incorrecto: "fácil" lleva tilde por ser grave terminada en "-l", por lo tanto la conserva en "fácilmente".',
+          'Incorrecto: "suave" no lleva tilde (grave terminada en vocal), así que "suavemente" tampoco debe llevarla.',
+          '',
+          'Incorrecto: pusiste las reglas al revés; solo conserva tilde el adverbio cuyo adjetivo base la tenía.'
+        ],
+        ruleExplanation: 'Los adverbios terminados en "-mente" conservan la tilde únicamente si el adjetivo del que derivan la lleva (fácil → fácilmente; rápida → rápidamente; pero suave → suavemente).'
+      },
+      {
+        category: 'Palabras Compuestas (Sin Guion)',
+        difficulty: 'Avanzado',
+        question: '¿Cómo se escriben correctamente las palabras compuestas sin guion formadas por "décimo + séptimo" y "balón + cesto"?',
+        options: [
+          'Décimoséptimo y balóncesto',
+          'Decimoséptimo y baloncesto',
+          'Decimoseptimo y balóncesto',
+          'Décimoseptimo y baloncesto'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: al unirse sin guion formando una sola palabra, el primer componente ("décimo" y "balón") pierde su tilde original.',
+          '',
+          'Incorrecto: "decimoséptimo" es esdrújula (de-ci-mo-SÉP-ti-mo) y exige tilde en la "é", mientras que "balón" pierde su tilde al fusionarse.',
+          'Incorrecto: la tilde debe ir en la sílaba tónica de la palabra compuesta resultante ("sép"), no en el primer elemento.'
+        ],
+        ruleExplanation: 'Las palabras compuestas sin guion se comportan como una sola palabra y siguen las reglas generales: el primer elemento pierde su tilde si la tenía (decimoséptimo, baloncesto, tiovivo).'
+      },
+      {
+        category: 'Palabras Compuestas (Con Guion)',
+        difficulty: 'Intermedio',
+        question: 'Selecciona la forma correcta de escribir la expresión compuesta con guion:',
+        options: [
+          'Examen teorico-practico',
+          'Examen teórico-practico',
+          'Examen teorico-práctico',
+          'Examen teórico-práctico'
+        ],
+        correctIndex: 3,
+        wrongReasons: [
+          'Incorrecto: ambas palabras son esdrújulas y, al estar separadas por guion, conservan sus respectivas tildes.',
+          'Incorrecto: "práctico" también es esdrújula y mantiene su independencia acentual tras el guion.',
+          'Incorrecto: "teórico" es esdrújula y no pierde su tilde cuando va unida por guion.',
+          ''
+        ],
+        ruleExplanation: 'En los compuestos unidos por guion, cada palabra conserva su acentuación original de forma independiente (ej. teórico-práctico, físico-químico, franco-alemán).'
+      },
+      {
+        category: 'Verbos con Pronombres Enclíticos',
+        difficulty: 'Avanzado',
+        question: 'Al unir pronombres enclíticos al verbo ("cayó + se" y "da + me + lo"), ¿cómo quedan tildados según la RAE?',
+        options: [
+          'Cayóse y damelo',
+          'Cayose y dámelo',
+          'Cayóse y dámelo',
+          'Cayose y damelo'
+        ],
+        correctIndex: 1,
+        wrongReasons: [
+          'Incorrecto: "cayose" se convierte en palabra grave terminada en vocal (pierde la tilde), y "dámelo" se vuelve esdrújula (gana tilde).',
+          '',
+          'Incorrecto: desde la Ortografía de 1999/2010, formas como "cayose", "deme" o "estate" ya no llevan tilde porque son graves terminadas en vocal.',
+          'Incorrecto: "dámelo" (DÁ-me-lo) es una palabra esdrújula y lleva tilde obligatoria.'
+        ],
+        ruleExplanation: 'Los verbos con pronombres enclíticos (me, te, se, lo, la, le, nos) se someten a las reglas generales como cualquier palabra: "cayose" es grave terminada en vocal (sin tilde) y "dámelo" es esdrújula (con tilde).'
+      }
+    ];
+
+    const AVATARS = ['🦊', '🦉', '🦁', '🐼'];
+
+    let setupState = {
+      playerCount: 2,
+      roundsPerPlayer: 5,
+      names: ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4']
+    };
+
+    let gameState = {
+      players: [],
+      questionDeck: [],
+      totalTurns: 0,
+      completedTurns: 0,
+      currentPlayerIndex: 0,
+      currentQuestion: null,
+      answered: false,
+      soundEnabled: true
+    };
+
+    // --- SÍNTESIS DE AUDIO WEB ---
+    let audioCtx = null;
+    function playTone(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        function toggleSound() {
-            gameState.soundEnabled = !gameState.soundEnabled;
-            document.getElementById('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
-            document.getElementById('sound-label').textContent = gameState.soundEnabled ? 'Sonido ON' : 'Sonido OFF';
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'victory') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.11);
+            g.gain.setValueAtTime(0.16, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+            o.start(now + i * 0.11);
+            o.stop(now + i * 0.11 + 0.45);
+          });
         }
+      } catch (e) {}
+    }
 
-        function setPlayerCount(count) {
-            setupState.playerCount = count;
-            document.querySelectorAll('.count-btn').forEach(btn => {
-                btn.classList.toggle('active', Number(btn.dataset.count) === count);
-            });
-            renderPlayerInputs();
-        }
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      document.getElementById('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = gameState.soundEnabled ? 'Sonido ON' : 'Sonido OFF';
+    }
 
-        function setRoundsPerPlayer(rounds) {
-            setupState.roundsPerPlayer = rounds;
-            document.querySelectorAll('.round-btn').forEach(btn => {
-                btn.classList.toggle('active', Number(btn.dataset.rounds) === rounds);
-            });
-        }
+    // --- CONFIGURACIÓN ---
+    function setPlayerCount(count) {
+      setupState.playerCount = count;
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.count) === count);
+      });
+      renderPlayerInputs();
+    }
 
-        function renderPlayerInputs() {
-            const container = document.getElementById('player-inputs-container');
-            container.innerHTML = '';
-            for (let i = 0; i < setupState.playerCount; i++) {
-                const div = document.createElement('div');
-                div.className = 'player-input-card';
-                div.innerHTML = `
+    function setRoundsPerPlayer(rounds) {
+      setupState.roundsPerPlayer = rounds;
+      document.querySelectorAll('.round-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.rounds) === rounds);
+      });
+    }
+
+    function renderPlayerInputs() {
+      const container = document.getElementById('player-inputs-container');
+      container.innerHTML = '';
+      for (let i = 0; i < setupState.playerCount; i++) {
+        const div = document.createElement('div');
+        div.className = 'player-input-card';
+        div.innerHTML = `
           <span class="player-avatar">${AVATARS[i]}</span>
           <div class="player-input-group">
             <label class="player-input-label">Participante ${i + 1}</label>
@@ -872,69 +958,70 @@
               class="player-input-field" />
           </div>
         `;
-                container.appendChild(div);
-            }
-        }
+        container.appendChild(div);
+      }
+    }
 
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
-        function startGame() {
-            const totalNeeded = setupState.playerCount * setupState.roundsPerPlayer;
-            let deck = shuffleArray(QUESTION_BANK);
-            while (deck.length < totalNeeded) {
-                deck = deck.concat(shuffleArray(QUESTION_BANK));
-            }
+    // --- FLUJO DEL JUEGO ---
+    function startGame() {
+      const totalNeeded = setupState.playerCount * setupState.roundsPerPlayer;
+      let deck = shuffleArray(QUESTION_BANK);
+      while (deck.length < totalNeeded) {
+        deck = deck.concat(shuffleArray(QUESTION_BANK));
+      }
 
-            gameState.players = Array.from({ length: setupState.playerCount }, (_, i) => ({
-                id: i,
-                name: (setupState.names[i] || '').trim() || `Jugador ${i + 1}`,
-                avatar: AVATARS[i],
-                score: 0,
-                correctCount: 0,
-                answeredCount: 0,
-                streak: 0
-            }));
+      gameState.players = Array.from({ length: setupState.playerCount }, (_, i) => ({
+        id: i,
+        name: (setupState.names[i] || '').trim() || `Jugador ${i + 1}`,
+        avatar: AVATARS[i],
+        score: 0,
+        correctCount: 0,
+        answeredCount: 0,
+        streak: 0
+      }));
 
-            gameState.questionDeck = deck.slice(0, totalNeeded);
-            gameState.totalTurns = totalNeeded;
-            gameState.completedTurns = 0;
-            gameState.currentPlayerIndex = 0;
-            gameState.answered = false;
+      gameState.questionDeck = deck.slice(0, totalNeeded);
+      gameState.totalTurns = totalNeeded;
+      gameState.completedTurns = 0;
+      gameState.currentPlayerIndex = 0;
+      gameState.answered = false;
 
-            document.getElementById('setup-screen').classList.add('hidden');
-            document.getElementById('podium-screen').classList.add('hidden');
-            document.getElementById('game-screen').classList.remove('hidden');
-            document.getElementById('exit-game-btn').classList.remove('hidden');
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('podium-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      document.getElementById('exit-game-btn').classList.remove('hidden');
 
-            renderScoreboard();
-            loadTurn();
-        }
+      renderScoreboard();
+      loadTurn();
+    }
 
-        function renderScoreboard() {
-            const board = document.getElementById('scoreboard');
-            board.innerHTML = '';
+    function renderScoreboard() {
+      const board = document.getElementById('scoreboard');
+      board.innerHTML = '';
 
-            gameState.players.forEach((player, idx) => {
-                const isActive = idx === gameState.currentPlayerIndex;
-                const card = document.createElement('div');
-                card.className = `score-card p${idx} ${isActive ? 'active' : ''}`;
+      gameState.players.forEach((player, idx) => {
+        const isActive = idx === gameState.currentPlayerIndex;
+        const card = document.createElement('div');
+        card.className = `score-card p${idx} ${isActive ? 'active' : ''}`;
 
-                card.innerHTML = `
+        card.innerHTML = `
           <div class="score-card-inner">
             <div class="score-player-info">
               <span class="score-avatar">${player.avatar}</span>
@@ -952,167 +1039,167 @@
             </div>
           </div>
         `;
-                board.appendChild(card);
-            });
-        }
+        board.appendChild(card);
+      });
+    }
 
-        function loadTurn() {
-            gameState.answered = false;
-            gameState.currentQuestion = gameState.questionDeck[gameState.completedTurns];
-            const activePlayer = gameState.players[gameState.currentPlayerIndex];
+    function loadTurn() {
+      gameState.answered = false;
+      gameState.currentQuestion = gameState.questionDeck[gameState.completedTurns];
+      const activePlayer = gameState.players[gameState.currentPlayerIndex];
 
-            document.getElementById('turn-avatar').textContent = activePlayer.avatar;
-            document.getElementById('turn-player-name').textContent = activePlayer.name;
-            const currentNumber = gameState.completedTurns + 1;
-            const pct = Math.round((currentNumber / gameState.totalTurns) * 100);
-            document.getElementById('progress-bar').style.width = `${pct}%`;
-            document.getElementById('progress-text').textContent = `Pregunta ${currentNumber} de ${gameState.totalTurns}`;
+      document.getElementById('turn-avatar').textContent = activePlayer.avatar;
+      document.getElementById('turn-player-name').textContent = activePlayer.name;
+      const currentNumber = gameState.completedTurns + 1;
+      const pct = Math.round((currentNumber / gameState.totalTurns) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `Pregunta ${currentNumber} de ${gameState.totalTurns}`;
 
-            const q = gameState.currentQuestion;
-            document.getElementById('q-category').textContent = `📚 ${q.category}`;
+      const q = gameState.currentQuestion;
+      document.getElementById('q-category').textContent = `📚 ${q.category}`;
 
-            const diffEl = document.getElementById('q-difficulty');
-            if (q.difficulty === 'Básico') {
-                diffEl.className = 'badge-difficulty badge-basic';
-                diffEl.textContent = '🟢 Nivel Básico';
-            } else if (q.difficulty === 'Intermedio') {
-                diffEl.className = 'badge-difficulty badge-intermediate';
-                diffEl.textContent = '🟡 Nivel Intermedio';
-            } else {
-                diffEl.className = 'badge-difficulty badge-advanced';
-                diffEl.textContent = '🔴 Nivel Avanzado';
-            }
+      const diffEl = document.getElementById('q-difficulty');
+      if (q.difficulty === 'Básico') {
+        diffEl.className = 'badge-difficulty badge-basic';
+        diffEl.textContent = '🟢 Nivel Básico';
+      } else if (q.difficulty === 'Intermedio') {
+        diffEl.className = 'badge-difficulty badge-intermediate';
+        diffEl.textContent = '🟡 Nivel Intermedio';
+      } else {
+        diffEl.className = 'badge-difficulty badge-advanced';
+        diffEl.textContent = '🔴 Nivel Avanzado';
+      }
 
-            document.getElementById('q-text').textContent = q.question;
+      document.getElementById('q-text').textContent = q.question;
 
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-            const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
 
-            q.options.forEach((optText, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.id = `option-btn-${idx}`;
-                btn.onclick = () => handleAnswer(idx);
-                btn.className = 'option-btn';
-                btn.innerHTML = `
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `option-btn-${idx}`;
+        btn.onclick = () => handleAnswer(idx);
+        btn.className = 'option-btn';
+        btn.innerHTML = `
           <span class="option-letter">${letters[idx]}</span>
           <span class="option-text">${escapeHTML(optText)}</span>
         `;
-                optionsContainer.appendChild(btn);
-            });
+        optionsContainer.appendChild(btn);
+      });
 
-            document.getElementById('feedback-panel').classList.add('hidden');
-            const card = document.getElementById('question-card');
-            card.classList.remove('animate-pop-in');
-            void card.offsetWidth;
-            card.classList.add('animate-pop-in');
+      document.getElementById('feedback-panel').classList.add('hidden');
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-pop-in');
+      void card.offsetWidth;
+      card.classList.add('animate-pop-in');
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (gameState.answered) return;
+      gameState.answered = true;
+
+      const q = gameState.currentQuestion;
+      const player = gameState.players[gameState.currentPlayerIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      player.answeredCount += 1;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`option-btn-${idx}`);
+        btn.disabled = true;
+
+        if (idx === q.correctIndex) {
+          btn.className = 'option-btn option-correct';
+          btn.querySelector('.option-letter').textContent = '✓';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'option-btn option-wrong animate-shake';
+          btn.querySelector('.option-letter').textContent = '✕';
+        } else {
+          btn.className = 'option-btn option-dimmed';
         }
+      });
 
-        function handleAnswer(selectedIndex) {
-            if (gameState.answered) return;
-            gameState.answered = true;
+      const panel = document.getElementById('feedback-panel');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const ptsBadge = document.getElementById('feedback-points');
+      const wrongDetail = document.getElementById('feedback-wrong-detail');
+      const ruleText = document.getElementById('feedback-rule-text');
 
-            const q = gameState.currentQuestion;
-            const player = gameState.players[gameState.currentPlayerIndex];
-            const isCorrect = selectedIndex === q.correctIndex;
-            const letters = ['A', 'B', 'C', 'D'];
+      if (isCorrect) {
+        playTone('correct');
+        player.streak += 1;
+        player.correctCount += 1;
+        const streakBonus = player.streak >= 2 ? (player.streak - 1) * 25 : 0;
+        const earned = 100 + streakBonus;
+        player.score += earned;
 
-            player.answeredCount += 1;
+        panel.className = 'feedback-panel feedback-success animate-pop-in';
+        icon.textContent = '🎉';
+        title.textContent = `¡Excelente, ${player.name}! Respuesta correcta`;
+        ptsBadge.textContent = streakBonus > 0 ? `+${earned} pts (incluye +${streakBonus} por racha 🔥)` : `+${earned} pts`;
+        wrongDetail.classList.add('hidden');
+      } else {
+        playTone('wrong');
+        player.streak = 0;
 
-            q.options.forEach((_, idx) => {
-                const btn = document.getElementById(`option-btn-${idx}`);
-                btn.disabled = true;
+        panel.className = 'feedback-panel feedback-error animate-pop-in';
+        icon.textContent = '💡';
+        title.textContent = `Respuesta incorrecta — La opción correcta era la ${letters[q.correctIndex]}`;
+        ptsBadge.textContent = '0 pts';
+        wrongDetail.textContent = `¿Por qué es incorrecta la opción ${letters[selectedIndex]}? ${q.wrongReasons[selectedIndex]}`;
+        wrongDetail.classList.remove('hidden');
+      }
 
-                if (idx === q.correctIndex) {
-                    btn.className = 'option-btn option-correct';
-                    btn.querySelector('.option-letter').textContent = '✓';
-                } else if (idx === selectedIndex && !isCorrect) {
-                    btn.className = 'option-btn option-wrong animate-shake';
-                    btn.querySelector('.option-letter').textContent = '✕';
-                } else {
-                    btn.className = 'option-btn option-dimmed';
-                }
-            });
+      ruleText.textContent = q.ruleExplanation;
+      panel.classList.remove('hidden');
 
-            const panel = document.getElementById('feedback-panel');
-            const icon = document.getElementById('feedback-icon');
-            const title = document.getElementById('feedback-title');
-            const ptsBadge = document.getElementById('feedback-points');
-            const wrongDetail = document.getElementById('feedback-wrong-detail');
-            const ruleText = document.getElementById('feedback-rule-text');
+      const isLastTurn = gameState.completedTurns + 1 >= gameState.totalTurns;
+      document.getElementById('next-turn-label').textContent = isLastTurn ? 'Ver Podio Final 🏆' : 'Siguiente Turno';
 
-            if (isCorrect) {
-                playTone('correct');
-                player.streak += 1;
-                player.correctCount += 1;
-                const streakBonus = player.streak >= 2 ? (player.streak - 1) * 25 : 0;
-                const earned = 100 + streakBonus;
-                player.score += earned;
+      renderScoreboard();
+    }
 
-                panel.className = 'feedback-panel feedback-success animate-pop-in';
-                icon.textContent = '🎉';
-                title.textContent = `¡Excelente, ${player.name}! Respuesta correcta`;
-                ptsBadge.textContent = streakBonus > 0 ? `+${earned} pts (incluye +${streakBonus} por racha 🔥)` : `+${earned} pts`;
-                wrongDetail.classList.add('hidden');
-            } else {
-                playTone('wrong');
-                player.streak = 0;
+    function nextTurn() {
+      gameState.completedTurns += 1;
+      if (gameState.completedTurns >= gameState.totalTurns) {
+        showPodium();
+        return;
+      }
+      gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+      renderScoreboard();
+      loadTurn();
+    }
 
-                panel.className = 'feedback-panel feedback-error animate-pop-in';
-                icon.textContent = '💡';
-                title.textContent = `Respuesta incorrecta — La opción correcta era la ${letters[q.correctIndex]}`;
-                ptsBadge.textContent = '0 pts';
-                wrongDetail.textContent = `¿Por qué es incorrecta la opción ${letters[selectedIndex]}? ${q.wrongReasons[selectedIndex]}`;
-                wrongDetail.classList.remove('hidden');
-            }
+    function showPodium() {
+      playTone('victory');
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('podium-screen').classList.remove('hidden');
 
-            ruleText.textContent = q.ruleExplanation;
-            panel.classList.remove('hidden');
+      const sorted = [...gameState.players].sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
+      const topScore = sorted[0].score;
+      const winners = sorted.filter(p => p.score === topScore);
 
-            const isLastTurn = gameState.completedTurns + 1 >= gameState.totalTurns;
-            document.getElementById('next-turn-label').textContent = isLastTurn ? 'Ver Podio Final 🏆' : 'Siguiente Turno';
+      const subtitle = document.getElementById('winner-subtitle');
+      if (winners.length > 1) {
+        subtitle.textContent = `¡Empate épico en el primer lugar entre ${winners.map(w => w.name).join(' y ')} con ${topScore} puntos!`;
+      } else {
+        subtitle.textContent = `¡${winners[0].name} se corona campeón(a) de la ortografía con ${topScore} puntos!`;
+      }
 
-            renderScoreboard();
-        }
+      const rankingsEl = document.getElementById('final-rankings');
+      rankingsEl.innerHTML = '';
+      const medals = ['🥇', '🥈', '🥉', '🎖️'];
 
-        function nextTurn() {
-            gameState.completedTurns += 1;
-            if (gameState.completedTurns >= gameState.totalTurns) {
-                showPodium();
-                return;
-            }
-            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
-            renderScoreboard();
-            loadTurn();
-        }
+      sorted.forEach((p, idx) => {
+        const accuracy = p.answeredCount > 0 ? Math.round((p.correctCount / p.answeredCount) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = idx === 0 ? 'podium-row first' : 'podium-row';
 
-        function showPodium() {
-            playTone('victory');
-            document.getElementById('game-screen').classList.add('hidden');
-            document.getElementById('podium-screen').classList.remove('hidden');
-
-            const sorted = [...gameState.players].sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
-            const topScore = sorted[0].score;
-            const winners = sorted.filter(p => p.score === topScore);
-
-            const subtitle = document.getElementById('winner-subtitle');
-            if (winners.length > 1) {
-                subtitle.textContent = `¡Empate épico en el primer lugar entre ${winners.map(w => w.name).join(' y ')} con ${topScore} puntos!`;
-            } else {
-                subtitle.textContent = `¡${winners[0].name} se corona campeón(a) de la ortografía con ${topScore} puntos!`;
-            }
-
-            const rankingsEl = document.getElementById('final-rankings');
-            rankingsEl.innerHTML = '';
-            const medals = ['🥇', '🥈', '🥉', '🎖️'];
-
-            sorted.forEach((p, idx) => {
-                const accuracy = p.answeredCount > 0 ? Math.round((p.correctCount / p.answeredCount) * 100) : 0;
-                const row = document.createElement('div');
-                row.className = idx === 0 ? 'podium-row first' : 'podium-row';
-
-                row.innerHTML = `
+        row.innerHTML = `
           <div class="podium-left">
             <span class="podium-medal">${medals[idx] || '🏅'}</span>
             <span class="podium-avatar">${p.avatar}</span>
@@ -1126,45 +1213,44 @@
             <div class="podium-pts-label">puntos</div>
           </div>
         `;
-                rankingsEl.appendChild(row);
-            });
-        }
+        rankingsEl.appendChild(row);
+      });
+    }
 
-        function restartSamePlayers() {
-            startGame();
-        }
+    function restartSamePlayers() {
+      startGame();
+    }
 
-        function resetToSetup() {
-            document.getElementById('game-screen').classList.add('hidden');
-            document.getElementById('podium-screen').classList.add('hidden');
-            document.getElementById('setup-screen').classList.remove('hidden');
-            document.getElementById('exit-game-btn').classList.add('hidden');
-        }
+    function resetToSetup() {
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('podium-screen').classList.add('hidden');
+      document.getElementById('setup-screen').classList.remove('hidden');
+      document.getElementById('exit-game-btn').classList.add('hidden');
+    }
 
-        function toggleGuideModal(show) {
-            const modal = document.getElementById('guide-modal');
-            if (show) modal.classList.remove('hidden');
-            else modal.classList.add('hidden');
-        }
+    function toggleGuideModal(show) {
+      const modal = document.getElementById('guide-modal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
 
-        document.addEventListener('keydown', (e) => {
-            if (!document.getElementById('guide-modal').classList.contains('hidden')) {
-                if (e.key === 'Escape') toggleGuideModal(false);
-                return;
-            }
-            if (document.getElementById('game-screen').classList.contains('hidden')) return;
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('guide-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') toggleGuideModal(false);
+        return;
+      }
+      if (document.getElementById('game-screen').classList.contains('hidden')) return;
 
-            const keyMap = { '1': 0, 'a': 0, 'A': 0, '2': 1, 'b': 1, 'B': 1, '3': 2, 'c': 2, 'C': 2, '4': 3, 'd': 3, 'D': 3 };
-            if (!gameState.answered && keyMap[e.key] !== undefined) {
-                handleAnswer(keyMap[e.key]);
-            } else if (gameState.answered && e.key === 'Enter') {
-                nextTurn();
-            }
-        });
+      const keyMap = { '1': 0, 'a': 0, 'A': 0, '2': 1, 'b': 1, 'B': 1, '3': 2, 'c': 2, 'C': 2, '4': 3, 'd': 3, 'D': 3 };
+      if (!gameState.answered && keyMap[e.key] !== undefined) {
+        handleAnswer(keyMap[e.key]);
+      } else if (gameState.answered && e.key === 'Enter') {
+        nextTurn();
+      }
+    });
 
-        setPlayerCount(2);
-        setRoundsPerPlayer(5);
-    </script>
+    setPlayerCount(2);
+    setRoundsPerPlayer(5);
+  </script>
 </body>
-
 </html>
